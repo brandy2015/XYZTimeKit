@@ -15,7 +15,7 @@ import Foundation
 public class RelativeFormatter: DateToStringTrasformable {
 
 	/// Private singleton for relative formatter
-	private static let shared = RelativeFormatter()
+	private static var shared: RelativeFormatter { RelativeFormatter() }
 
 	/// Return all languages supported by the library for relative date formatting
 	public static var allLanguages: [RelativeFormatterLanguage] {

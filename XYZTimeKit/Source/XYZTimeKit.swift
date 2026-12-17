@@ -9,7 +9,7 @@
 import UIKit
  
 
-public var XYZTime = XYZTimeKit()
+@MainActor public var XYZTime = XYZTimeKit()
 
 public class XYZTimeKit:NSObject  {
     public var Now:Date{

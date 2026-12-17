@@ -119,7 +119,20 @@ public struct DateFormats {
 	/// This is the ordered list of all formats SwiftDate can use in order to attempt parsing a passaed
 	/// date expressed as string. Evaluation is made in order; you can add or remove new formats as you wish.
 	/// In order to reset the list call `resetAutoFormats()` function.
-	public static var autoFormats: [String] = DateFormats.builtInAutoFormat
+	private static let autoFormatsLock = NSLock()
+    nonisolated(unsafe) private static var autoFormatsStorage: [String] = DateFormats.builtInAutoFormat
+    public static var autoFormats: [String] {
+        get {
+            autoFormatsLock.lock()
+            defer { autoFormatsLock.unlock() }
+            return autoFormatsStorage
+        }
+        set {
+            autoFormatsLock.lock()
+            defer { autoFormatsLock.unlock() }
+            autoFormatsStorage = newValue
+        }
+    }
 
 	/// Default ISO8601 format string
 	public static let iso8601: String = "yyyy-MM-dd'T'HH:mm:ssZZZZZ"

@@ -14,13 +14,18 @@ import Foundation
 
 internal class RelativeFormatterLanguagesCache {
 
-    static let shared = RelativeFormatterLanguagesCache()
+    static var shared: RelativeFormatterLanguagesCache { RelativeFormatterLanguagesCache() }
 
     private(set) var cachedValues = [String: [String: Any]]()
 
     func flavoursForLocaleID(_ langID: String) -> [String: Any]? {
         do {
-            guard let fullURL = Bundle(for: RelativeFormatter.self).resourceURL?.appendingPathComponent("langs/\(langID).json") else {
+            #if SWIFT_PACKAGE
+            let resourceBundle = Bundle.module
+            #else
+            let resourceBundle = Bundle(for: RelativeFormatter.self)
+            #endif
+            guard let fullURL = resourceBundle.resourceURL?.appendingPathComponent("langs/\(langID).json") else {
                 return nil
             }
             let data = try Data(contentsOf: fullURL)
